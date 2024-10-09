@@ -1,0 +1,65 @@
+{
+  "name": "shopify-live-server",
+  "displayName": "Shopify live server",
+  "description": "The Shopify Theme Development Assistant is a powerful VS Code extension designed to streamline the Shopify theme development process for frontend developers and learners. With seamless integration of Shopify's Theme CLI, this extension provides an intuitive interface to manage Shopify themes directly from your code editor.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "shopify-live-server.runDev",
+        "title": "▶️"
+      },
+      {
+        "command": "shopify-live-server.pushTheme",
+        "title": "➹"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "shopify-live-server.runDev",
+          "group": "navigation"
+        },
+        {
+          "command": "shopify-live-server.pushTheme",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.94.0",
+    "@types/mocha": "^10.0.8",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.7.0",
+    "@typescript-eslint/parser": "^8.7.0",
+    "eslint": "^9.11.1",
+    "esbuild": "^0.24.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.6.2",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  }
+}
