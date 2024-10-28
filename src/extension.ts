@@ -73,7 +73,7 @@ async function toggleDevServer(context: vscode.ExtensionContext, button: vscode.
 		terminalRef.dispose();
 		button.text = iconDefault;
 		button.color = undefined;
-		if (isSync) devSyncTerminal = null; else devTerminal = null;
+		if (isSync) { devSyncTerminal = null; } else { devTerminal = null; }
 	} else {
 		// Prompt for store URL and run the command
 		const storeURL = await getStoreURL(context);
@@ -83,14 +83,14 @@ async function toggleDevServer(context: vscode.ExtensionContext, button: vscode.
 			newTerminal.show();
 			button.text = iconRunning;
 			button.color = "green";
-			if (isSync) devSyncTerminal = newTerminal; else devTerminal = newTerminal;
+			if (isSync) { devSyncTerminal = newTerminal; } else { devTerminal = newTerminal; }
 
 			// Listen for terminal close events to reset button state when closed
 			vscode.window.onDidCloseTerminal((closedTerminal) => {
 				if (closedTerminal === newTerminal) {
 					button.text = iconDefault;
 					button.color = undefined;
-					if (isSync) devSyncTerminal = null; else devTerminal = null;
+					if (isSync) { devSyncTerminal = null; } else { devTerminal = null; }
 				}
 			});
 		}
@@ -98,7 +98,7 @@ async function toggleDevServer(context: vscode.ExtensionContext, button: vscode.
 }
 
 export async function activate(context: vscode.ExtensionContext) {
-	console.log('Activating Shopify Live Server Extension');
+	console.log('Activating ThemeFlow Extension');
 
 	if (!isShopifyThemeDirectory()) {
 		vscode.window.showErrorMessage('This does not appear to be a Shopify theme directory. Please open a valid theme directory.');
@@ -140,7 +140,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		const storeURL = await getStoreURL(context);
 		if (storeURL) {
 			const terminal = vscode.window.createTerminal(`Shopify Pull JSON`);
-			terminal.sendText(`shopify theme pull -d -o *.json -s ${storeURL}`);
+			terminal.sendText(`shopify theme pull --only templates/*.json -s ${storeURL}`);
 			terminal.show();
 		}
 	});

@@ -1,8 +1,19 @@
 {
-  "name": "shopify-live-server",
-  "displayName": "Shopify Live Server",
-  "description": "VS Code extension to streamline Shopify theme development with the Shopify CLI.",
-  "version": "0.0.1",
+  "name": "themeflow",
+  "displayName": "ThemeFlow",
+  "description": "VS Code extension to streamline theme development with live server functionality.",
+  "version": "1.0.0",
+  "publisher": "dmrishabh",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dmrishabh/themeflow"
+  },
+  "keywords": [
+    "theme development",
+    "theme runner",
+    "live server",
+    "theme dev server"
+  ],
   "engines": {
     "vscode": "^1.94.0"
   },
@@ -10,44 +21,50 @@
     "Other"
   ],
   "activationEvents": [
-    "workspaceContains:assets"
+    "workspaceContains:assets",
+    "onCommand:themeflow.runDev",
+    "onCommand:themeflow.runDevSync",
+    "onCommand:themeflow.pushTheme",
+    "onCommand:themeflow.pullTheme",
+    "onCommand:themeflow.pullThemeJSON",
+    "onCommand:themeflow.shareTheme"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "shopify-live-server.runDev",
-        "title": "Run Shopify Dev Server"
+        "command": "themeflow.runDev",
+        "title": "Run Theme Dev Server"
       },
       {
-        "command": "shopify-live-server.runDevSync",
-        "title": "Run Shopify Dev Server with Sync"
+        "command": "themeflow.runDevSync",
+        "title": "Run Theme Dev Server with Sync"
       },
       {
-        "command": "shopify-live-server.pushTheme",
-        "title": "Push Shopify Theme"
+        "command": "themeflow.pushTheme",
+        "title": "Push Theme"
       },
       {
-        "command": "shopify-live-server.pullTheme",
-        "title": "Pull Shopify Theme"
+        "command": "themeflow.pullTheme",
+        "title": "Pull Theme"
       },
       {
-        "command": "shopify-live-server.pullThemeJSON",
+        "command": "themeflow.pullThemeJSON",
         "title": "Pull JSON Files Only"
       },
       {
-        "command": "shopify-live-server.shareTheme",
-        "title": "Share Shopify Theme"
+        "command": "themeflow.shareTheme",
+        "title": "Share Theme"
       }
     ],
     "configuration": {
       "properties": {
-        "shopify-live-server.shopifyCLIPath": {
+        "themeflow.themeCLIPath": {
           "type": "string",
-          "default": "shopify",
-          "description": "Specify the path to the Shopify CLI if it's not in the system PATH."
+          "default": "theme",
+          "description": "Specify the path to the theme CLI if it's not in the system PATH."
         },
-        "shopify-live-server.themeEditorSync": {
+        "themeflow.themeEditorSync": {
           "type": "boolean",
           "default": false,
           "description": "Enable two-way sync with the theme editor during development."
@@ -56,7 +73,7 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run package",
+    "vscode:prepublish": "vsce package",
     "compile": "npm run check-types && npm run lint && node esbuild.js",
     "watch": "npm-run-all -p watch:*",
     "watch:esbuild": "node esbuild.js --watch",
