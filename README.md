@@ -1,71 +1,47 @@
-# shopify-live-server README
+# Shopify Live Server
 
-This is the README for your extension "shopify-live-server". After writing up a brief description, we recommend including the following sections.
+A VS Code extension to streamline Shopify theme development by integrating Shopify CLI commands directly within the editor. This extension provides quick commands for common Shopify theme tasks with visual indicators for running states, making theme development faster and easier.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+### 1. Shopify Theme Directory Validation
 
-For example if there is an image subfolder under your extension project workspace:
+- **Automatic Validation**: The extension checks if the opened workspace is a Shopify theme directory. It requires specific folders like `assets`, `config`, `layout`, `locales`, `sections`, `snippets`, and `templates` to be present.
+- **Error Notification**: If the directory does not match the expected structure, the extension will show an error message and will not activate.
 
-\!\[feature X\]\(images/feature-x.png\)
+### 2. Store URL Prompt and Recent Store URL History
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+- **Store URL Prompt**: The extension prompts for a Shopify store URL when a command (like Dev or Push) is run for the first time in each session.
+- **Recent URL History**: Recent URLs are stored and presented as selectable options in future prompts, allowing for quick switching between different Shopify stores. The last five URLs are retained.
 
-## Requirements
+### 3. Shopify CLI Commands in Status Bar
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+Each command is represented as a button in the bottom status bar, providing quick access to common Shopify theme development tasks:
 
-## Extension Settings
+- **Run Dev Server** (`shopify theme dev`): Starts the development server for the specified Shopify store.
+- **Run Dev Server with Sync** (`shopify theme dev --theme-editor-sync`): Starts the server with two-way editor sync.
+- **Push Theme** (`shopify theme push`): Pushes the current theme to the specified store.
+- **Pull Theme** (`shopify theme pull`): Pulls the theme from the specified store.
+- **Pull JSON Files Only** (`shopify theme pull -d -o *.json`): Pulls only JSON files.
+- **Share Theme** (`shopify theme share`): Generates a shareable preview URL for the theme.
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+### 4. Running State Indicator for Dev Server
 
-For example:
+- **Single Instance Enforcement**: If the Dev server is already running, clicking the Dev button again will show a message saying, "Shopify Dev Server is already running."
+- **Running State Indicator**: While the Dev server is active, the status bar button for Dev shows a green circle icon (`$(circle-filled) Dev Running`) and changes back to the default icon (`$(play) Dev`) once the server stops.
+- **Automatic Reset**: When the Dev server terminal is closed, the button's state resets to indicate the server is no longer running.
 
-This extension contributes the following settings:
+## Usage
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+1. **Open a Shopify Theme Directory**: Ensure the directory has the expected Shopify theme structure.
+2. **Click Status Bar Buttons**: Use the buttons in the status bar to run commands. The first time you run a command, you’ll be prompted to enter a store URL. Recent URLs are available in the prompt for quick selection.
+3. **Run Dev Server**: The Dev button will display a green indicator while the server is active. Close the terminal to stop the server and reset the indicator.
 
-## Known Issues
+## Installation
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
-
-## Release Notes
-
-Users appreciate release notes as you update your extension.
-
-### 1.0.0
-
-Initial release of ...
-
-### 1.0.1
-
-Fixed issue #.
-
-### 1.1.0
-
-Added features X, Y, and Z.
-
----
-
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+1. Clone or download the extension code.
+2. Install dependencies and build:
+   ```bash
+   npm install
+   npm run compile
+   ```
