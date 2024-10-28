@@ -1,7 +1,7 @@
 {
   "name": "shopify-live-server",
-  "displayName": "Shopify live server",
-  "description": "The Shopify Theme Development Assistant is a powerful VS Code extension designed to streamline the Shopify theme development process for frontend developers and learners. With seamless integration of Shopify's Theme CLI, this extension provides an intuitive interface to manage Shopify themes directly from your code editor.",
+  "displayName": "Shopify Live Server",
+  "description": "VS Code extension to streamline Shopify theme development with the Shopify CLI.",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.94.0"
@@ -9,30 +9,50 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "workspaceContains:assets"
+  ],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
         "command": "shopify-live-server.runDev",
-        "title": "▶️"
+        "title": "Run Shopify Dev Server"
+      },
+      {
+        "command": "shopify-live-server.runDevSync",
+        "title": "Run Shopify Dev Server with Sync"
       },
       {
         "command": "shopify-live-server.pushTheme",
-        "title": "➹"
+        "title": "Push Shopify Theme"
+      },
+      {
+        "command": "shopify-live-server.pullTheme",
+        "title": "Pull Shopify Theme"
+      },
+      {
+        "command": "shopify-live-server.pullThemeJSON",
+        "title": "Pull JSON Files Only"
+      },
+      {
+        "command": "shopify-live-server.shareTheme",
+        "title": "Share Shopify Theme"
       }
     ],
-    "menus": {
-      "editor/title": [
-        {
-          "command": "shopify-live-server.runDev",
-          "group": "navigation"
+    "configuration": {
+      "properties": {
+        "shopify-live-server.shopifyCLIPath": {
+          "type": "string",
+          "default": "shopify",
+          "description": "Specify the path to the Shopify CLI if it's not in the system PATH."
         },
-        {
-          "command": "shopify-live-server.pushTheme",
-          "group": "navigation"
+        "shopify-live-server.themeEditorSync": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable two-way sync with the theme editor during development."
         }
-      ]
+      }
     }
   },
   "scripts": {
