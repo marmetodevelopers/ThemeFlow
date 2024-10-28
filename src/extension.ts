@@ -106,19 +106,19 @@ export async function activate(context: vscode.ExtensionContext) {
 	}
 
 	// Status bar items for Dev, Dev Sync, and other commands
-	const devButton = createStatusBarItem("$(play) Dev", "shopify-live-server.runDev", "Start Shopify Dev Server");
-	const syncButton = createStatusBarItem("$(sync) Dev Sync", "shopify-live-server.runDevSync", "Start Dev Server with 2-Way Sync");
-	const pushButton = createStatusBarItem("$(cloud-upload) Push", "shopify-live-server.pushTheme", "Push Shopify Theme");
-	const pullButton = createStatusBarItem("$(cloud-download) Pull", "shopify-live-server.pullTheme", "Pull Shopify Theme");
-	const pullJsonButton = createStatusBarItem("$(file-code) Pull JSON", "shopify-live-server.pullThemeJSON", "Pull JSON Files Only");
-	const shareButton = createStatusBarItem("$(link-external) Share", "shopify-live-server.shareTheme", "Share Theme Preview");
+	const devButton = createStatusBarItem("$(play) Dev", "themeflow.runDev", "Start Shopify Dev Server");
+	const syncButton = createStatusBarItem("$(sync) Dev Sync", "themeflow.runDevSync", "Start Dev Server with 2-Way Sync");
+	const pushButton = createStatusBarItem("$(cloud-upload) Push", "themeflow.pushTheme", "Push Shopify Theme");
+	const pullButton = createStatusBarItem("$(cloud-download) Pull", "themeflow.pullTheme", "Pull Shopify Theme");
+	const pullJsonButton = createStatusBarItem("$(file-code) Pull JSON", "themeflow.pullThemeJSON", "Pull JSON Files Only");
+	const shareButton = createStatusBarItem("$(link-external) Share", "themeflow.shareTheme", "Share Theme Preview");
 
 	// Register Dev and Dev Sync commands with mutual exclusivity and toggle functionality
-	let runDev = vscode.commands.registerCommand('shopify-live-server.runDev', () => toggleDevServer(context, devButton));
-	let runDevSync = vscode.commands.registerCommand('shopify-live-server.runDevSync', () => toggleDevServer(context, syncButton, true));
+	let runDev = vscode.commands.registerCommand('themeflow.runDev', () => toggleDevServer(context, devButton));
+	let runDevSync = vscode.commands.registerCommand('themeflow.runDevSync', () => toggleDevServer(context, syncButton, true));
 
 	// Register other Shopify theme commands
-	let pushTheme = vscode.commands.registerCommand('shopify-live-server.pushTheme', async () => {
+	let pushTheme = vscode.commands.registerCommand('themeflow.pushTheme', async () => {
 		const storeURL = await getStoreURL(context);
 		if (storeURL) {
 			const terminal = vscode.window.createTerminal(`Shopify Push`);
@@ -127,7 +127,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	let pullTheme = vscode.commands.registerCommand('shopify-live-server.pullTheme', async () => {
+	let pullTheme = vscode.commands.registerCommand('themeflow.pullTheme', async () => {
 		const storeURL = await getStoreURL(context);
 		if (storeURL) {
 			const terminal = vscode.window.createTerminal(`Shopify Pull`);
@@ -136,7 +136,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	let pullThemeJSON = vscode.commands.registerCommand('shopify-live-server.pullThemeJSON', async () => {
+	let pullThemeJSON = vscode.commands.registerCommand('themeflow.pullThemeJSON', async () => {
 		const storeURL = await getStoreURL(context);
 		if (storeURL) {
 			const terminal = vscode.window.createTerminal(`Shopify Pull JSON`);
@@ -145,7 +145,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	let shareTheme = vscode.commands.registerCommand('shopify-live-server.shareTheme', async () => {
+	let shareTheme = vscode.commands.registerCommand('themeflow.shareTheme', async () => {
 		const storeURL = await getStoreURL(context);
 		if (storeURL) {
 			const terminal = vscode.window.createTerminal(`Shopify Share`);
