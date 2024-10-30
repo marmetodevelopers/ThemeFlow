@@ -1,8 +1,9 @@
 {
-  "name": "themeflow",
-  "displayName": "Theme Flow",
-  "description": "VS Code extension to streamline theme development with live server functionality.",
-  "version": "1.0.0",
+  "name": "shopify-themeflow",
+  "displayName": "Shopify Theme Flow",
+  "icon": "icon.png",
+  "description": "VS Code extension to enhance theme development with theme server functionality.",
+  "version": "1.0.1",
   "publisher": "dmrishabh",
   "repository": {
     "type": "git",
@@ -10,7 +11,7 @@
   },
   "keywords": [
     "theme",
-    "live server",
+    "theme server",
     "development"
   ],
   "engines": {
@@ -61,6 +62,15 @@
           "type": "boolean",
           "default": false,
           "description": "Enable two-way sync with the theme editor during development."
+        },
+        "shopify-themeflow.iconDisplayMode": {
+          "type": "string",
+          "enum": [
+            "expanded",
+            "collapsed"
+          ],
+          "default": "collapsed",
+          "description": "Choose whether to display icons with text (expanded) or only icons (collapsed) for the push, pull, pull JSON, and share buttons."
         }
       }
     }

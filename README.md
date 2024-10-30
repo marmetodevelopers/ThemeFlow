@@ -1,47 +1,57 @@
-# Shopify Live Server
+# Shopify ThemeFlow
 
-A VS Code extension to streamline Shopify theme development by integrating Shopify CLI commands directly within the editor. This extension provides quick commands for common Shopify theme tasks with visual indicators for running states, making theme development faster and easier.
+**Shopify ThemeFlow** is a VS Code extension designed to enhance Shopify theme development by integrating Shopify CLI commands directly into the editor. The extension provides easy-access commands and customizable settings to improve workflow efficiency.
 
 ## Features
 
-### 1. Shopify Theme Directory Validation
+### 1. Automatic Shopify Theme Directory Detection
 
-- **Automatic Validation**: The extension checks if the opened workspace is a Shopify theme directory. It requires specific folders like `assets`, `config`, `layout`, `locales`, `sections`, `snippets`, and `templates` to be present.
-- **Error Notification**: If the directory does not match the expected structure, the extension will show an error message and will not activate.
+- **Directory Validation**: Ensures the workspace follows the Shopify theme structure, with required folders such as `assets`, `config`, `layout`, `locales`, `sections`, `snippets`, and `templates`.
+- **Activation Alert**: If the directory structure is invalid, the extension will display an error message and will not activate.
 
-### 2. Store URL Prompt and Recent Store URL History
+### 2. Shopify CLI Command Shortcuts in Status Bar
 
-- **Store URL Prompt**: The extension prompts for a Shopify store URL when a command (like Dev or Push) is run for the first time in each session.
-- **Recent URL History**: Recent URLs are stored and presented as selectable options in future prompts, allowing for quick switching between different Shopify stores. The last five URLs are retained.
+The extension places frequently-used Shopify CLI commands in the status bar for quick access:
 
-### 3. Shopify CLI Commands in Status Bar
+- **Run Dev Server** (`shopify theme dev`): Starts the development server.
+- **Run Dev Server with Sync** (`shopify theme dev --theme-editor-sync`): Starts the server with two-way sync for the theme editor.
+- **Push Theme** (`shopify theme push`): Deploys the current theme to the store.
+- **Pull Theme** (`shopify theme pull`): Downloads the theme from the store.
+- **Pull JSON Files Only** (`shopify theme pull -d -o *.json`): Retrieves only JSON files for faster syncing.
+- **Share Theme** (`shopify theme share`): Generates a preview URL for sharing the theme.
 
-Each command is represented as a button in the bottom status bar, providing quick access to common Shopify theme development tasks:
+### 3. Store URL Prompt and Recent URL History
 
-- **Run Dev Server** (`shopify theme dev`): Starts the development server for the specified Shopify store.
-- **Run Dev Server with Sync** (`shopify theme dev --theme-editor-sync`): Starts the server with two-way editor sync.
-- **Push Theme** (`shopify theme push`): Pushes the current theme to the specified store.
-- **Pull Theme** (`shopify theme pull`): Pulls the theme from the specified store.
-- **Pull JSON Files Only** (`shopify theme pull -d -o *.json`): Pulls only JSON files.
-- **Share Theme** (`shopify theme share`): Generates a shareable preview URL for the theme.
+- **Store URL Prompt**: On running commands like Dev or Push for the first time, you’ll be prompted to enter a Shopify store URL.
+- **Recent URL History**: The extension saves the last five store URLs, which are then selectable in future prompts for easy switching between stores.
 
-### 4. Running State Indicator for Dev Server
+### 4. Visual Indicators for Running State
 
-- **Single Instance Enforcement**: If the Dev server is already running, clicking the Dev button again will show a message saying, "Shopify Dev Server is already running."
-- **Running State Indicator**: While the Dev server is active, the status bar button for Dev shows a green circle icon (`$(circle-filled) Dev Running`) and changes back to the default icon (`$(play) Dev`) once the server stops.
-- **Automatic Reset**: When the Dev server terminal is closed, the button's state resets to indicate the server is no longer running.
+- **Single Instance Check**: Prevents multiple instances of the Dev server or Sync from running at the same time.
+- **Running State Indicator**: Shows a green indicator next to the Dev or Sync buttons while active. The indicator resets when the server stops or the terminal is closed.
 
-## Usage
+### 5. Customizable Button Display
 
-1. **Open a Shopify Theme Directory**: Ensure the directory has the expected Shopify theme structure.
-2. **Click Status Bar Buttons**: Use the buttons in the status bar to run commands. The first time you run a command, you’ll be prompted to enter a store URL. Recent URLs are available in the prompt for quick selection.
-3. **Run Dev Server**: The Dev button will display a green indicator while the server is active. Close the terminal to stop the server and reset the indicator.
+- **Icon Display Mode**: In settings, choose between "expanded" (text and icon) or "collapsed" (icon only) mode for buttons in the status bar.
+  - **To Configure**: Go to `Settings > Extensions > Shopify ThemeFlow` and select "Icon Display Mode."
 
-## Installation
+## Configuration
 
-1. Clone or download the extension code.
-2. Install dependencies and build:
-   ```bash
-   npm install
-   npm run compile
-   ```
+1. **Store URLs**: The extension will prompt you for a store URL the first time you run a command each session. You can select a previously used URL or enter a new one.
+2. **CLI Installation Check**: The extension automatically checks for the Shopify CLI. If not installed, an error message provides a link to [Shopify CLI installation instructions](https://shopify.dev/docs/api/shopify-cli#installation).
+
+## Quick Start
+
+1. **Open a Shopify Theme Directory**: Ensure your project follows the Shopify theme structure.
+2. **Use Status Bar Commands**: Click the status bar buttons to execute commands. The first time you’ll be prompted for the store URL.
+3. **Track Running State**: The status bar updates to indicate whether the Dev or Sync server is running. Close the terminal to stop the server and reset the button.
+
+## Requirements
+
+**Shopify CLI**: Ensure the Shopify CLI is installed. You can [install it here](https://shopify.dev/docs/api/shopify-cli#installation) if needed.
+
+---
+
+<p align="center">Made with ❤️ by Rishabh — bringing ease and joy to Shopify theme development!</p>
+
+<p align="center">Connect with me on <a href="https://www.linkedin.com/in/dmrishabh/">LinkedIn</a>, <a href="https://twitter.com/dmrishabh">X</a>, and <a href="https://www.instagram.com/dmrishabh">Instagram</a></p>
