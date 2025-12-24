@@ -3,16 +3,17 @@
   "displayName": "Shopify Theme Flow",
   "icon": "icon.png",
   "description": "VS Code extension to enhance theme development with theme server functionality.",
-  "version": "1.0.1",
+  "version": "1.0.4",
   "publisher": "dmrishabh",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dmrishabh/ThemeFlow"
+    "url": "https://github.com/marmetodevelopers/ThemeFlow"
   },
   "keywords": [
     "theme",
     "theme server",
-    "development"
+    "development",
+    "shopify"
   ],
   "engines": {
     "vscode": "^1.94.0"
